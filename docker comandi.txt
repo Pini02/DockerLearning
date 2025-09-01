@@ -1,0 +1,68 @@
+image
+
+	docker search nginx
+		ricerca di immagine
+
+	docker pull nginx:stable
+		pull immagine di nginx con tag/versione stable
+
+	docker image ls
+		visualizzazione di tutte le immagini presenti
+	docker image prune
+		rimuove tutte le immagini non usate da container
+
+	docker rmi image:tag
+		rimuove immagine con tag specifico
+
+	docker history image:tag
+		stampa il dockerFile dell'image in versione tag
+
+	docker inspect image:tag
+		stampa dettagli aggiuntivi come layer, versione architettura dell'immagine
+
+	docker manifest inspect --verbose(optional) image
+		stampa tutte le versioni supportate, richiede tempo
+
+container
+
+	docker run nginx
+		creazione di container basato su immagine nginx l'esecuzione non verrà mostrata
+
+	docker run -v locale:container -p locale:container --cpus 4 --memory 1024m -d --rm --name prova-ubuntu -it ubuntu bash -c "comandi da eseguire;separati anche con &&"
+		esegue il container e ti permette di entrare in bash, 
+		il nome è univoco 
+		--rm rimuove il container al termine dell'esecuzione
+		esegue in modalità detatched in modo che la shell non sia occupata
+		--cpus limita l'utilizzo della cpu ai core definiti
+		--memory limita l'uso della memoria a 1024m
+		-p permette il port forwarding tra porta locale e del container
+		-v permette di passare volumi da dati al container presenti nella cartella locale e che finiranno nella cartella container
+
+	docker logs -f codice-container || nome
+		stampa quello che si sta stampando nel container in tempo reale
+
+	docker stop codice-container || nome
+		ferma il container
+
+	docker kill codice-container || nome
+		uccide il container se stop non ci riesce
+
+
+	ctrl+D || exit scritto in bash
+		esce e spegne il container
+
+	ctrl + P && ctrl + Q
+		esce dal container ma non lo spegne
+
+	docker start codice-container || nome
+		esecuzione di un container presente
+
+	docker attach codice-container || nome
+		ritorna nel container
+
+	docker rm codice-container || nome
+		rimuove il container
+
+	docker ps --all
+		ritorna i container in esecuzione ritorna tutti quelli esistenti
+
